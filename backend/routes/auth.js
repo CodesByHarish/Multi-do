@@ -83,5 +83,47 @@ router.post('/login', async (req, res) => {
     }
 });
 
+// ==========================================
+// 3. ROUTE: SYNC GOOGLE USER
+// POST Endpoint: http://localhost:5000/api/auth/sync
+// ==========================================
+router.post('/sync', async (req, res) => {
+    try {
+        const { googleId, email, name, avatar, dob } = req.body;
+
+        let user = await User.findOne({ 
+            $or: [{ googleId }, { email }] 
+        });
+
+        if (!user) {
+            user = new User({
+                googleId,
+                email,
+                name,
+                avatar,
+                dob
+            });
+            await user.save();
+        } else {
+            // Update profile info if changed
+            user.googleId = googleId;
+            user.avatar = avatar;
+            if (dob) user.dob = dob;
+            await user.save();
+        }
+
+        res.json({
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            avatar: user.avatar,
+            dob: user.dob
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Server error during sync." });
+    }
+});
+
 // Export the router so server.js can read it
 module.exports = router;

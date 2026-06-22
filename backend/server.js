@@ -34,6 +34,7 @@ mongoose.connect(process.env.MONGODB_URI)
 // Routes Configuration
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/tasks', require('./routes/tasks'));
+app.use('/api/groups', require('./routes/groups'));
 
 // ==========================================
 // REAL-TIME WEBSOCKET ENGINE (Socket.io)

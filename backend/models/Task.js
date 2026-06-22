@@ -9,16 +9,37 @@ const TaskSchema = new mongoose.Schema({
     },
     isCompleted: {
         type: Boolean,
-        default: false // Tasks start out unchecked!
+        default: false
+    },
+    approvalStatus: {
+        type: String,
+        enum: ['none', 'pending', 'approved'],
+        default: 'none'
+    },
+    dueDate: {
+        type: Date
+    },
+    reminderAt: {
+        type: Date
+    },
+    repeat: {
+        type: String,
+        enum: ['none', 'daily', 'weekly', 'monthly'],
+        default: 'none'
     },
     groupId: {
-        type: String,
-        required: true, // Every task MUST belong to a specific shared group space
-        default: "family-hub-1" // A temporary default ID for our early testing
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Group',
+        default: null // null means it's a private task!
+    },
+    createdBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
     },
     assignedTo: {
         type: String,
-        default: "Anyone" // Who is responsible for this task
+        default: "Anyone"
     },
     createdAt: {
         type: Date,

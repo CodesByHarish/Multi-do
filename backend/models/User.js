@@ -4,23 +4,38 @@ const mongoose = require('mongoose');
 const UserSchema = new mongoose.Schema({
     name: {
         type: String,
-        required: true, // A user MUST have a name
-        trim: true      // Removes accidental spaces before/after the name
+        required: true,
+        trim: true
     },
     email: {
         type: String,
         required: true,
-        unique: true,   // Keeps two accounts from using the exact same email
+        unique: true,
         lowercase: true,
         trim: true
     },
     password: {
         type: String,
-        required: true  // This will store our secure, scrambled password later
+        required: false // Optional for Google users
     },
+    googleId: {
+        type: String,
+        unique: true,
+        sparse: true // Allows multiple users with no googleId
+    },
+    avatar: {
+        type: String
+    },
+    dob: {
+        type: String // YYYY-MM-DD
+    },
+    groups: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Group'
+    }],
     createdAt: {
         type: Date,
-        default: Date.now // Automatically stamps the date/time the user signed up
+        default: Date.now
     }
 });
 

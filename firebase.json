@@ -1,0 +1,10 @@
+{
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Multi Do",
+        "supportEmail": "harishkumarkg2247@gmail.com"
+      }
+    }
+  }
+}
